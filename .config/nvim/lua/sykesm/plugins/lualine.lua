@@ -29,7 +29,6 @@ local M = {
     options = {
       disabled_filetypes = {
         'NvimTree',
-        'neo-tree',
       },
       refresh = {
         statusline = 200,

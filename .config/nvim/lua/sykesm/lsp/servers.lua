@@ -92,18 +92,11 @@ local server_configs = {
   rust_analyzer = {
     settings = {
       ['rust-analyzer'] = {
-        cargo = {
-          loadOutDirsFromCheck = true,
-        },
-        checkOnSave = true,
         diagnostics = {
           disabled = { 'unresolved-import' },
         },
         lens = {
-          enable = false, -- Revisit if https://github.com/simrat39/rust-tools.nvim gets configured.
-        },
-        procMacro = {
-          enabled = true,
+          enable = false,
         },
       },
     },
@@ -130,7 +123,6 @@ local server_configs = {
         end
         vim.lsp.diagnostic.on_publish_diagnostics(err, params, ctx)
       end,
-      {},
     },
     settings = {
       redhat = {
@@ -153,7 +145,6 @@ local server_configs = {
           enable = false,
           url = 'https://www.schemastore.org/api/json/catalog.json',
         },
-        trace = { server = 'debug' },
         validate = true,
       },
     },

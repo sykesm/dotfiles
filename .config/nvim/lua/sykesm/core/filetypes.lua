@@ -18,6 +18,12 @@ vim.filetype.add({
     JCL = 'jcl',
   },
   pattern = {
+    -- Neovim already detects Dockerfile, Dockerfile.*, Jenkinsfile, go.mod,
+    -- go.sum and *.md; these are the variants it doesn't.
+    ['Dockerfile%-.*'] = 'dockerfile',
+    ['[Jj]enkins.*file'] = 'groovy',
+    ['.*[Jj]enkinsfile.*'] = 'groovy',
+
     ['.*/COBOL/[^.]+'] = 'cobol',
     ['.*/JCL/[^.]+'] = 'jcl',
     ['.*/PROC/[^.]+'] = 'jcl',

@@ -22,12 +22,10 @@ vim.opt.foldexpr = 'v:lua.vim.treesitter.foldexpr()' -- treesitter determines fo
 vim.opt.foldlevel = 20                            -- folds with a higher level than this will be closed
 vim.opt.foldmethod = 'expr'                       -- foldexpr determines fold level
 vim.opt.formatoptions:append('r')                 -- insert the comment leader after enter in insert mode
-vim.opt.history = 1000                            -- keep 1000 lines of command line history
 vim.opt.hlsearch = true                           -- highlight the found search string
 vim.opt.ignorecase = true                         -- ignore case when matching search string
 vim.opt.incsearch = true                          -- incremental search
 vim.opt.laststatus = 2                            -- always show a status line
-vim.opt.lazyredraw = true                         -- skip redraw when running macros
 vim.opt.maxmempattern = 20000                     -- max memory for highlighting large files
 vim.opt.modeline = true                           -- support modelines in files
 vim.opt.modelines = 5                             -- number of lines checked for set commands
@@ -48,20 +46,18 @@ vim.opt.sidescrolloff = 3                         -- minimum screen columns to k
 vim.opt.smartcase = true                          -- override ignorecase if search contains an upper case char
 vim.opt.smartindent = true                        -- smart indenting when starting a new line
 vim.opt.smarttab = true                           -- insrt blanks on <tab> according to shiftwidth
-vim.opt.softtabstop = 2                           -- spaces that a <tab> counts for while editing
+vim.opt.softtabstop = -1                          -- <tab> and <bs> move by shiftwidth
 vim.opt.spelllang = 'en_us'                       -- default to US English
 vim.opt.spelloptions = 'camel,noplainbuffer'      -- on syntax highlighting enabled, check camel case as separate words
-if string.find(vim.env.COLORTERM or '', 'truecolor') then
-  vim.opt.termguicolors = true                    -- enable 24 bit colors
-end
 vim.opt.tabstop = 4                               -- treat a tab as 4 spaces
 vim.opt.timeout = true                            -- wait timeoutlen for a key in a mapping
 vim.opt.ttimeout = true                           -- wait tor a TUI keycode character
 vim.opt.ttimeoutlen = 25                          -- wait up to 25ms for a TUI keycode
 vim.opt.undofile = true                           -- keep an undo file (undo changes after closing)
-vim.opt.updatetime = 300                          -- write to swap after 300ms
+vim.opt.updatetime = 300                          -- fire CursorHold after 300ms
 vim.opt.wildmenu = true                           -- enhanced mode of command line completion
 vim.opt.wildmode = 'list:longest'                 -- tab complete file names and list conflicts for select
+vim.opt.winborder = 'single'                      -- border for floating windows (LSP hover, signature help)
 
 -- keep backups and swaps in one place
 vim.opt.backupdir = vim.fn.stdpath('data')..'/backups//'

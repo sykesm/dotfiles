@@ -23,10 +23,7 @@ local restore_position = vim.api.nvim_create_augroup('RestorePosition', { clear 
 vim.api.nvim_create_autocmd({ 'BufReadPost' }, {
   group = restore_position,
   pattern = '*',
-  callback = function(ev)
-    if string.find(vim.fn.bufname(ev.buf), 'neo-tree ') == 1 then
-      return
-    end
+  callback = function()
     -- '" is the last position marker
     if vim.fn.line('\'"') > 0 and vim.fn.line('\'"') <= vim.fn.line('$') then
       vim.fn.execute('normal! g`"')
@@ -43,6 +40,7 @@ vim.api.nvim_create_autocmd({ 'BufEnter' }, {
 
 -- pom.xml
 vim.api.nvim_create_autocmd({ 'BufNewFile', 'BufRead' }, {
+  group = vim.api.nvim_create_augroup('PomXml', { clear = true }),
   pattern = { 'pom.xml', '**/pom.xml' },
   command = 'setlocal noexpandtab shiftwidth=4 tabstop=4',
 })

@@ -25,11 +25,11 @@ local lsp_doc_highlight_group = vim.api.nvim_create_augroup('LSPDocumentHighligh
 local function on_attach(client, bufnr)
   -- vim.api.nvim_buf_set_option(bufnr, 'omnifunc', 'v:lua.vim.lsp.omnifunc')
 
-  local keymap = function(mode, keys, func, desc)
+  local keymap = function(mode, keys, func, desc, opts)
     if desc then
       desc = 'LSP: ' .. desc
     end
-    vim.keymap.set(mode, keys, func, { buffer = bufnr, desc = desc })
+    vim.keymap.set(mode, keys, func, vim.tbl_extend('force', { buffer = bufnr, desc = desc }, opts or {}))
   end
 
   local tsb_ok, tsb = pcall(require, 'telescope.builtin')
@@ -48,18 +48,23 @@ local function on_attach(client, bufnr)
     end
   end
 
-  -- References, implementations, type definition and document symbols use
-  -- the default grr, gri, grt and gO keys (:help lsp-defaults); telescope
-  -- takes them over when it is available.
+  -- gr is nowait so it doesn't pause for the global grr/grn/gra/gri/grt
+  -- defaults (:help lsp-defaults), which it hides in LSP buffers; rename,
+  -- code action and implementation have their own keys below.
+  local lsp = tsb
+    or {
+      lsp_definitions = vim.lsp.buf.definition,
+      lsp_references = vim.lsp.buf.references,
+      lsp_implementations = vim.lsp.buf.implementation,
+      lsp_type_definitions = vim.lsp.buf.type_definition,
+    }
+  keymap('n', 'gd', lsp.lsp_definitions, '[G]oto [D]efinition')
+  keymap('n', 'gr', lsp.lsp_references, '[G]oto [R]eferences', { nowait = true })
+  keymap('n', 'gi', lsp.lsp_implementations, '[G]oto [I]mplementation')
+  keymap('n', 'gy', lsp.lsp_type_definitions, '[G]oto T[y]pe Definition')
   if tsb then
-    keymap('n', 'gd', tsb.lsp_definitions, '[G]oto [D]efinition')
-    keymap('n', 'grr', tsb.lsp_references, '[G]oto [R]eferences')
-    keymap('n', 'gri', tsb.lsp_implementations, '[G]oto [I]mplementation')
-    keymap('n', 'grt', tsb.lsp_type_definitions, '[G]oto [T]ype Definition')
     keymap('n', 'gO', tsb.lsp_document_symbols, 'Document Symbols')
     keymap('n', '<leader>ws', tsb.lsp_dynamic_workspace_symbols, '[W]orkspace [S]ymbols')
-  else
-    keymap('n', 'gd', vim.lsp.buf.definition, '[G]oto [D]efinition')
   end
 
   keymap('n', '<leader>si', vim.lsp.buf.signature_help, '[S][i]gnature Help')

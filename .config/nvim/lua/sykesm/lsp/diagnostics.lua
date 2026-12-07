@@ -27,16 +27,9 @@ function M.setup()
     },
   })
 
-  function _G.lsp_toggle_diagnostics()
+  vim.keymap.set('n', '<leader>tt', function()
     vim.diagnostic.enable(not vim.diagnostic.is_enabled())
-  end
-
-  vim.api.nvim_set_keymap(
-    'n',
-    '<leader>tt',
-    ':call v:lua.lsp_toggle_diagnostics()<CR>',
-    { noremap = true, silent = true }
-  )
+  end, { desc = '[T]oggle diagnostics' })
 end
 
 return M

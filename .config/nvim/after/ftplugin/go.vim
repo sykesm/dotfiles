@@ -6,6 +6,6 @@ setlocal tabstop=2
 setlocal textwidth=80
 
 augroup NvimGoLsp
-  autocmd!
-  autocmd BufWritePre *.go lua require('sykesm.lsp.go').organize_imports(1000)
+  autocmd! * <buffer>
+  autocmd BufWritePre <buffer> lua require('sykesm.lsp.go').organize_imports(1000)
 augroup END

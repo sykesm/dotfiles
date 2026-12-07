@@ -1,5 +1,5 @@
--- The regal language server is very much a work in progress
--- and mason doesn't support it yet.
+-- regal.lua - the Rego language server, set up here rather than by mason
+-- so a local build in ~/projects/regal takes precedence.
 
 local M = {}
 
@@ -26,16 +26,16 @@ function M.setup()
     return
   end
 
-  local util = require('lspconfig.util')
-  local root_pattern = util.root_pattern('.regal', '.oparoot', '.manifest', '*.rego')
+  local function rego_file(name)
+    return name:match('%.rego$') ~= nil
+  end
 
+  -- Markers are in priority order: the nearest .regal wins over a closer
+  -- directory that only holds .rego files.
   vim.lsp.config('regal', {
     cmd = { path, 'language-server' },
-    capabilities = require('sykesm.lsp.capabilities').create(),
     root_dir = function(bufnr, on_dir)
-      local fname = vim.api.nvim_buf_get_name(bufnr)
-      local activate = root_pattern(fname) or vim.fs.dirname(vim.fs.find('.git', { path = fname, upward = true })[1])
-      on_dir(activate)
+      on_dir(vim.fs.root(bufnr, { '.regal', '.oparoot', '.manifest', rego_file }) or vim.fs.root(bufnr, '.git'))
     end,
   })
   vim.lsp.enable('regal')
