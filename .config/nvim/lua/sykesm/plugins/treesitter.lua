@@ -26,6 +26,7 @@ local ensure_installed = {
   'ruby',
   'rust',
   'sql',
+  'terraform',
   'toml',
   'typescript',
   'vim',

@@ -16,6 +16,7 @@ vim.filetype.add({
     CPY = 'cobol',
     jcl = 'jcl',
     JCL = 'jcl',
+    tf = 'terraform', -- Neovim picks tf (TinyFugue) for empty files
   },
   pattern = {
     -- Neovim already detects Dockerfile, Dockerfile.*, Jenkinsfile, go.mod,
