@@ -19,10 +19,11 @@ local server_configs = {
   },
   cssls = {},
   dockerls = {},
-  emmet_ls = {
+  emmet_language_server = {
     filetypes = {
       'css',
       'html',
+      'htmlangular', -- Angular component templates (*.component.html)
       'less',
       'sass',
       'scss',
@@ -78,6 +79,7 @@ local server_configs = {
       },
     },
   },
+  helm_ls = {}, -- chart templates; runs yaml-language-server itself
   html = {},
   jdtls = false, -- Install, but don't enable
   lua_ls = {
@@ -110,20 +112,6 @@ local server_configs = {
   vimls = {},
   yamlls = {
     format_on_save = false,
-    handlers = {
-      ---@param err lsp.ResponseError?
-      ---@param params lsp.PublishDiagnosticsParams
-      ---@param ctx lsp.HandlerContext
-      ['textDocument/publishDiagnostics'] = function(err, params, ctx)
-        local uri = params.uri
-        local fname = vim.uri_to_fname(uri)
-        local bufnr = vim.fn.bufadd(fname)
-        if vim.bo[bufnr].filetype == 'helm' then
-          params.diagnostics = {}
-        end
-        vim.lsp.diagnostic.on_publish_diagnostics(err, params, ctx)
-      end,
-    },
     settings = {
       redhat = {
         telemetry = { enabled = false },
