@@ -2,18 +2,29 @@
 -- https://github.com/jose-elias-alvarez/null-ls.nvim/wiki/Avoiding-LSP-formatting-conflicts
 local lsp_format_group = vim.api.nvim_create_augroup('LspFormatting', {})
 
-local function format_on_save(client)
-  return client.config.format_on_save ~= false
+--- Whether client formats bufnr on save: format_on_save in the server
+--- config is false to never do so, or a function to decide per buffer.
+---@param client vim.lsp.Client
+---@param bufnr integer
+local function format_on_save(client, bufnr)
+  local setting = client.config.format_on_save
+  if type(setting) == 'function' then
+    return setting(bufnr)
+  end
+  return setting ~= false
 end
 
 local function lsp_format(bufnr)
+  local function filter(client)
+    return format_on_save(client, bufnr)
+  end
   -- Checked at write time: servers such as jdtls register formatting
   -- dynamically, after on_attach has already run.
   local clients = vim.lsp.get_clients({ bufnr = bufnr, method = 'textDocument/formatting' })
-  if not vim.iter(clients):any(format_on_save) then
+  if not vim.iter(clients):any(filter) then
     return
   end
-  vim.lsp.buf.format({ bufnr = bufnr, timeout_ms = 3000, filter = format_on_save })
+  vim.lsp.buf.format({ bufnr = bufnr, timeout_ms = 3000, filter = filter })
 end
 
 local lsp_doc_highlight_group = vim.api.nvim_create_augroup('LSPDocumentHighlight', {})

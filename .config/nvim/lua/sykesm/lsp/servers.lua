@@ -6,8 +6,9 @@
 --- Flag that can be set to opt-out of automatic install and setup
 --- @field ensure_installed? boolean
 ---
---- Flag that can be set to false to format on request only, not on save
---- @field format_on_save? boolean
+--- False to format on request only, not on save; or a function of the
+--- buffer number that decides per buffer
+--- @field format_on_save? boolean|fun(bufnr: integer): boolean
 
 --- @type table<string, [ServerLSPConfig]|fun(lspconfig.Config)|boolean>
 local server_configs = {
@@ -80,7 +81,13 @@ local server_configs = {
     },
   },
   helm_ls = {}, -- chart templates; runs yaml-language-server itself
-  html = {},
+  html = {
+    filetypes = { 'html', 'htmlangular' },
+    -- The HTML formatter flattens Angular @if/@for blocks.
+    format_on_save = function(bufnr)
+      return vim.bo[bufnr].filetype ~= 'htmlangular'
+    end,
+  },
   jdtls = false, -- Install, but don't enable
   lua_ls = {
     settings = {
