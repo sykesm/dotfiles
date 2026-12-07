@@ -106,10 +106,12 @@ function M.keymaps(bufnr)
   local function map(lhs, fn, desc)
     vim.keymap.set({ 'n', 'x', 'o' }, lhs, fn, { buffer = bufnr, desc = desc })
   end
+  -- stylua: ignore start
   map(']]', function() jump(1, steps) end, 'Next JCL step')
   map('[[', function() jump(-1, steps) end, 'Previous JCL step')
   map('][', function() jump(1, units) end, 'Next JCL job or procedure')
   map('[]', function() jump(-1, units) end, 'Previous JCL job or procedure')
+  -- stylua: ignore end
 end
 
 return M
