@@ -94,10 +94,6 @@ local function get_mason_package_path(pkg, path)
   return ret
 end
 
-local function jdtls_install_path()
-  return get_mason_package_path('jdtls')
-end
-
 local function jdt_bundles()
   local bundles = {}
 
@@ -137,8 +133,11 @@ local function jdtls_cmd(root_dir)
   local cmd = {
     'jdtls',
     '--jvm-arg=-Djava.import.generatesMetadataFilesAtProjectRoot=false',
-    string.format('--jvm-arg=-javaagent:%s', jdtls_install_path() .. '/lombok.jar'),
   }
+  local lombok = get_mason_package_path('jdtls', 'lombok.jar')
+  if lombok then
+    table.insert(cmd, '--jvm-arg=-javaagent:' .. lombok)
+  end
 
   -- The hash keeps same-named checkouts from sharing a workspace.
   local project_name = root_dir and (vim.fs.basename(root_dir) .. '-' .. vim.fn.sha256(root_dir):sub(1, 8))

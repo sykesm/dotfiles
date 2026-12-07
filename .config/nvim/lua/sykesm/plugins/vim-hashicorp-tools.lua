@@ -2,10 +2,7 @@
 
 return {
   'hashivim/vim-hashicorp-tools',
-  ft = {
-    'terraform',
-    'ruby', -- Vagrantfile
-  },
+  ft = 'terraform',
   cmd = {
     'Consul',
     'Nomad',
@@ -16,8 +13,9 @@ return {
     'Vagrant',
     'Vault',
   },
-  config = function()
+  init = function()
     vim.g.terraform_align = 1
-    vim.g.terraform_fmt_on_save = 1
+    -- tofu_ls formats on save through the LSP; :TerraformFmt still works.
+    vim.g.terraform_fmt_on_save = 0
   end,
 }

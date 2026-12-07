@@ -1,19 +1,5 @@
 -- augroups.lua
 
--- Time out on key codes but not mappings.
--- Basically this makes terminal Vim work sanely under tmux.
-local fast_escape = vim.api.nvim_create_augroup('FastEscape', { clear = true })
-vim.api.nvim_create_autocmd({ 'InsertEnter' }, {
-  group = fast_escape,
-  pattern = '*',
-  command = 'set timeoutlen=0',
-})
-vim.api.nvim_create_autocmd({ 'InsertLeave' }, {
-  group = fast_escape,
-  pattern = '*',
-  command = 'set timeoutlen=1000',
-})
-
 -- save on focus loss in tmux or gui
 local save_focus_lost = vim.api.nvim_create_augroup('SaveFocusLost', { clear = true })
 vim.api.nvim_create_autocmd({ 'FocusLost' }, {

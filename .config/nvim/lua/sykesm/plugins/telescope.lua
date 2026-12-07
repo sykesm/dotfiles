@@ -44,29 +44,33 @@ local M = {
   cmd = 'Telescope',
   dependencies = {
     'nvim-lua/plenary.nvim',
-    {
-      'nvim-telescope/telescope-ui-select.nvim',
-      config = function()
-        require('telescope').load_extension('ui-select')
-      end,
-    },
+    'nvim-telescope/telescope-ui-select.nvim',
     {
       'nvim-telescope/telescope-fzf-native.nvim',
       build = 'make',
       cond = vim.fn.executable('make') == 1,
-      config = function()
-        require('telescope').load_extension('fzf')
-      end,
     },
     { 'nvim-tree/nvim-web-devicons' },
   },
+  init = function()
+    -- Load telescope on the first vim.ui.select so ui-select handles it.
+    local builtin = vim.ui.select
+    local function stub(...)
+      require('telescope')
+      if vim.ui.select == stub then
+        vim.ui.select = builtin
+      end
+      return vim.ui.select(...)
+    end
+    vim.ui.select = stub
+  end,
   keys = {
     { '<leader>?', oldfiles, desc = '[?] Find recently opened files' },
     { '<leader><space>', buffers, desc = '[ ] Find existing buffers' },
     { '<leader>/', fuzzy_find, desc = '[/] Fuzzy search in current buffer]' },
     { '<C-p>', find_files, desc = 'Ctrl-P' },
-    { '<leader>sf', find_files, '[S]earch [F]iles' },
-    { '<leader>sh', help_tags, '[S]earch [H]elp' },
+    { '<leader>sf', find_files, desc = '[S]earch [F]iles' },
+    { '<leader>sh', help_tags, desc = '[S]earch [H]elp' },
     { '<leader>sw', grep_string, desc = '[S]earch current [W]ord' },
     { '<leader>sg', live_grep, desc = '[S]earch by [G]rep' },
     { '<leader>sd', diagnostics, desc = '[S]earch [D]iagnostics' },
@@ -147,7 +151,11 @@ function M.opts()
 end
 
 function M.config(_, opts)
-  require('telescope').setup(opts)
+  local telescope = require('telescope')
+  -- Extensions read their config when loaded, so load them after setup.
+  telescope.setup(opts)
+  telescope.load_extension('ui-select')
+  pcall(telescope.load_extension, 'fzf') -- absent when make is missing
 end
 
 return M

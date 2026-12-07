@@ -31,7 +31,7 @@ local server_configs = {
     },
   },
   gopls = {
-    cmd = { 'gopls', '-remote.debug=:0' }, -- share the gopls instance if there is one already
+    cmd = { 'gopls', '-remote=auto' }, -- share the gopls instance if there is one already
     filetypes = {
       'go',
       'gomod',

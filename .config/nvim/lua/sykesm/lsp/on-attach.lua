@@ -48,18 +48,18 @@ local function on_attach(client, bufnr)
     end
   end
 
+  -- References, implementations, type definition and document symbols use
+  -- the default grr, gri, grt and gO keys (:help lsp-defaults); telescope
+  -- takes them over when it is available.
   if tsb then
     keymap('n', 'gd', tsb.lsp_definitions, '[G]oto [D]efinition')
-    keymap('n', 'gr', tsb.lsp_references, '[G]oto [R]eferences')
-    keymap('n', 'gi', tsb.lsp_implementations, '[G]oto [I]mplementation')
-    keymap('n', '<leader>D', tsb.lsp_type_definitions, 'Type [D]efinition')
-    keymap('n', '<leader>ds', tsb.lsp_document_symbols, '[D]ocument [S]ymbols')
+    keymap('n', 'grr', tsb.lsp_references, '[G]oto [R]eferences')
+    keymap('n', 'gri', tsb.lsp_implementations, '[G]oto [I]mplementation')
+    keymap('n', 'grt', tsb.lsp_type_definitions, '[G]oto [T]ype Definition')
+    keymap('n', 'gO', tsb.lsp_document_symbols, 'Document Symbols')
     keymap('n', '<leader>ws', tsb.lsp_dynamic_workspace_symbols, '[W]orkspace [S]ymbols')
   else
     keymap('n', 'gd', vim.lsp.buf.definition, '[G]oto [D]efinition')
-    keymap('n', 'gr', vim.lsp.buf.references, '[G]oto [R]eferences')
-    keymap('n', 'gi', vim.lsp.buf.implementation, '[G]oto [I]mplementation')
-    keymap('n', '<leader>D', vim.lsp.buf.type_definition, 'Type [D]efinition')
   end
 
   keymap('n', '<leader>si', vim.lsp.buf.signature_help, '[S][i]gnature Help')
