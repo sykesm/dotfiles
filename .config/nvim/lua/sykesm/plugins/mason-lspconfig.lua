@@ -10,13 +10,21 @@ function M.config()
   local servers = require('sykesm.lsp.servers')
   local mason_lspconfig = require('mason-lspconfig')
 
+  -- Everything except servers marked ensure_installed = false (e.g. regal)
+  local ensure_installed = {}
+  for name, config in pairs(servers) do
+    if type(config) ~= 'table' or config.ensure_installed ~= false then
+      table.insert(ensure_installed, name)
+    end
+  end
+
   mason_lspconfig.setup({
     automatic_enable = {
       exclude = {
         'jdtls',
       },
     },
-    ensure_installed = vim.tbl_keys(servers),
+    ensure_installed = ensure_installed,
   })
 end
 

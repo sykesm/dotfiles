@@ -3,7 +3,7 @@
 --- Extended LSP server configuration
 --- @class ServerLSPConfig : vim.lsp.Config
 ---
---- Flag that can be set to opt-out of automatic install and setup
+--- False for a server that mason doesn't install; it's enabled directly
 --- @field ensure_installed? boolean
 ---
 --- False to format on request only, not on save; or a function of the
@@ -98,6 +98,7 @@ local server_configs = {
       },
     },
   },
+  regal = require('sykesm.lsp.regal').config,
   rust_analyzer = {
     settings = {
       ['rust-analyzer'] = {

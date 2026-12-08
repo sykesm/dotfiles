@@ -12,7 +12,6 @@ local M = {
 
 function M.config()
   require('sykesm.lsp.diagnostics').setup()
-  require('sykesm.lsp.regal').setup()
 
   vim.lsp.config('*', {
     capabilities = require('sykesm.lsp.capabilities').create(),
@@ -33,6 +32,10 @@ function M.config()
   for server_name, server_options in pairs(servers) do
     if type(server_options) == 'table' then
       vim.lsp.config(server_name, server_options)
+      -- mason-lspconfig only enables what mason installed
+      if server_options.ensure_installed == false then
+        vim.lsp.enable(server_name)
+      end
     elseif type(server_options) == 'boolean' then
       vim.lsp.enable(server_name, server_options)
     end
