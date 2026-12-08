@@ -6,7 +6,7 @@ local M = {}
 ---@return vim.lsp.Client?
 local function get_go_lsp_client()
   -- Get lsp client for current buffer
-  local clients = vim.lsp.get_clients({ name = 'gopls' })
+  local clients = vim.lsp.get_clients({ bufnr = 0, name = 'gopls' })
   if #clients > 0 then
     return clients[1]
   end
