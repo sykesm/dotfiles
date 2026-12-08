@@ -308,6 +308,13 @@ function M.config(_, opts)
         JAVA_HOME = java_home_macos(25), -- jdtls 1.63 requires JavaSE-25
       },
       on_attach = lsp_on_attach,
+      commands = {
+        -- jdtls asks the client to run this VS Code command after loading
+        -- bundles; there's nothing to do here.
+        ['_java.reloadBundles.command'] = function()
+          return {}
+        end,
+      },
       init_options = {
         bundles = bundles,
       },
