@@ -90,10 +90,6 @@ function M.opts()
           ['<C-f>'] = actions.preview_scrolling_down,
         },
       },
-      vimgrep_arguments = {
-        'ag',
-        '--vimgrep',
-      },
       prompt_prefix = '> ',
       selection_caret = '> ',
       entry_prefix = '  ',
