@@ -10,7 +10,7 @@
 --- buffer number that decides per buffer
 --- @field format_on_save? boolean|fun(bufnr: integer): boolean
 
---- @type table<string, ServerLSPConfig|boolean>
+--- @type table<string, ServerLSPConfig>
 local server_configs = {
   angularls = {},
   bashls = {
@@ -88,7 +88,7 @@ local server_configs = {
       return vim.bo[bufnr].filetype ~= 'htmlangular'
     end,
   },
-  jdtls = false, -- Install, but don't enable
+  jdtls = {}, -- installed only; nvim-jdtls starts it (excluded in mason-lspconfig)
   lua_ls = {
     settings = {
       Lua = {

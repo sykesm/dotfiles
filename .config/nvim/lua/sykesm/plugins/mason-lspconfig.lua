@@ -13,7 +13,7 @@ function M.config()
   -- Everything except servers marked ensure_installed = false (e.g. regal)
   local ensure_installed = {}
   for name, config in pairs(servers) do
-    if type(config) ~= 'table' or config.ensure_installed ~= false then
+    if config.ensure_installed ~= false then
       table.insert(ensure_installed, name)
     end
   end
@@ -21,7 +21,7 @@ function M.config()
   mason_lspconfig.setup({
     automatic_enable = {
       exclude = {
-        'jdtls',
+        'jdtls', -- started by nvim-jdtls (sykesm.plugins.nvim-jdtls)
       },
     },
     ensure_installed = ensure_installed,
