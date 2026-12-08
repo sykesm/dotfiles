@@ -15,6 +15,10 @@ return {
     { '<F8>', '<cmd>AerialToggle!<cr>', desc = 'Toggle outline (aerial)' },
   },
   opts = {
+    layout = {
+      placement = 'edge', -- far side of the editor, like tagbar
+    },
+    show_guides = true,
     disable_max_lines = 25000, -- default 10000
     filter_kind = {
       -- aerial's default kinds
