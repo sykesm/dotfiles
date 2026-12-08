@@ -163,6 +163,7 @@ local M = {
 function M.config(_, opts)
   require('nvim-tree').setup(opts)
   vim.api.nvim_create_autocmd({ 'WinLeave' }, {
+    group = vim.api.nvim_create_augroup('NvimTreeWindowPicker', { clear = true }),
     callback = win_leave_callback,
   })
 end

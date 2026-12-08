@@ -23,6 +23,8 @@ local ensure_installed = {
   'markdown',
   'markdown_inline',
   'python',
+  'query',
+  'regex',
   'rego',
   'ruby',
   'rust',

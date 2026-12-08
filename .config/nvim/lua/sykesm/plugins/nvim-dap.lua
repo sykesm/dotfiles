@@ -13,7 +13,6 @@ local M = {
     {
       'theHamsta/nvim-dap-virtual-text',
       opts = {},
-      config = true,
     },
   },
   -- stylua: ignore

@@ -26,7 +26,7 @@ vim.api.nvim_create_autocmd({ 'BufReadPost' }, {
   callback = function()
     -- '" is the last position marker
     if vim.fn.line('\'"') > 0 and vim.fn.line('\'"') <= vim.fn.line('$') then
-      vim.fn.execute('normal! g`"')
+      vim.cmd('normal! g`"')
     end
   end,
 })
@@ -41,6 +41,6 @@ vim.api.nvim_create_autocmd({ 'BufEnter' }, {
 -- pom.xml
 vim.api.nvim_create_autocmd({ 'BufNewFile', 'BufRead' }, {
   group = vim.api.nvim_create_augroup('PomXml', { clear = true }),
-  pattern = { 'pom.xml', '**/pom.xml' },
+  pattern = 'pom.xml',
   command = 'setlocal noexpandtab shiftwidth=4 tabstop=4',
 })

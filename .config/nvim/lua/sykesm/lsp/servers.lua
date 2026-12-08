@@ -57,7 +57,7 @@ local server_configs = {
           S1016 = false, -- https://staticcheck.dev/docs/checks/#S1016
           ST1000 = false, -- https://staticcheck.dev/docs/checks/#ST1000
         },
-        buildFlags = { '-tags=unit,integration' }, -- example: { '-tags=unit' }
+        buildFlags = { '-tags=unit,integration' },
         codelenses = {
           gc_details = false, -- Show a code lens toggling the display of gc's choices.
           generate = true, -- show the `go generate` lens.
