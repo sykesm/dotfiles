@@ -5,5 +5,4 @@ return {
   version = '*',
   event = 'VeryLazy',
   opts = {},
-  config = true,
 }
