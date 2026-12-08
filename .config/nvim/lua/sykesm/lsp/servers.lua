@@ -133,12 +133,15 @@ local server_configs = {
           singleQuote = false,
         },
         hover = true,
-        schemas = {
-          ['https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.29.6-standalone-strict/all.json'] = 'deploy/**/*.yaml',
-        },
+        -- Schemas for well-known files from SchemaStore.nvim, plus
+        -- Kubernetes manifests under deploy/.
+        schemas = vim.tbl_extend('force', require('schemastore').yaml.schemas(), {
+          ['https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.37.3-standalone-strict/all.json'] = 'deploy/**/*.yaml',
+        }),
+        -- Off so yamlls doesn't fetch the catalog itself; the plugin has it.
         schemaStore = {
           enable = false,
-          url = 'https://www.schemastore.org/api/json/catalog.json',
+          url = '',
         },
         validate = true,
       },
