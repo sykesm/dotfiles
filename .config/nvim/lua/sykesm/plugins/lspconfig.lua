@@ -36,10 +36,6 @@ function M.config()
       vim.lsp.config(server_name, server_options)
     elseif type(server_options) == 'boolean' then
       vim.lsp.enable(server_name, server_options)
-    elseif type(server_options) == 'function' then
-      local options = vim.lsp.config['*'] or {}
-      options = server_options(options) or options
-      vim.lsp.config(server_name, options)
     end
   end
 end

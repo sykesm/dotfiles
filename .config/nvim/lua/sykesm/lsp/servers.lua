@@ -10,7 +10,6 @@
 --- buffer number that decides per buffer
 --- @field format_on_save? boolean|fun(bufnr: integer): boolean
 
---- @type table<string, [ServerLSPConfig]|fun(lspconfig.Config)|boolean>
 -- yamlls schemas: well-known files from SchemaStore.nvim, plus Kubernetes
 -- manifests under deploy/.
 local yaml_schemas = require('schemastore').yaml.schemas({
@@ -26,6 +25,7 @@ local yaml_schemas = require('schemastore').yaml.schemas({
 -- same one helm_ls uses for chart templates.
 yaml_schemas.kubernetes = 'deploy/**/*.yaml'
 
+--- @type table<string, ServerLSPConfig|boolean>
 local server_configs = {
   angularls = {},
   bashls = {
@@ -127,11 +127,8 @@ local server_configs = {
   },
   tailwindcss = {},
   tofu_ls = {},
-  ts_ls = function(_)
-    -- Empty function used to ensure that the typescript server is
-    -- installed but the setup is done by typescript-tools.
-  end,
   vimls = {},
+  vtsls = require('sykesm.lsp.vtsls'),
   yamlls = {
     format_on_save = false,
     settings = {

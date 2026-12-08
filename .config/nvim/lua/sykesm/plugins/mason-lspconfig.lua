@@ -14,7 +14,6 @@ function M.config()
     automatic_enable = {
       exclude = {
         'jdtls',
-        'ts_ls',
       },
     },
     ensure_installed = vim.tbl_keys(servers),
