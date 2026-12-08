@@ -23,8 +23,8 @@ if vim.fn.has('macunix') == 1 then
 end
 
 -- Terminal settings
--- switch to normal mode with esc
-vim.keymap.set('t', '<esc>', '<c-\\><c-n>')
+-- switch to normal mode with a double esc; a single esc reaches the program
+vim.keymap.set('t', '<esc><esc>', '<c-\\><c-n>')
 
 -- mappings to move out from terminal to other views
 vim.keymap.set('t', '<m-h>', '<c-\\><c-n><c-w>h')
