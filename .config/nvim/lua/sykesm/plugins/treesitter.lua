@@ -13,6 +13,7 @@ local ensure_installed = {
   'gowork',
   'graphql',
   'hcl',
+  'helm',
   'html',
   'java',
   'javascript',

@@ -11,6 +11,20 @@
 --- @field format_on_save? boolean|fun(bufnr: integer): boolean
 
 --- @type table<string, [ServerLSPConfig]|fun(lspconfig.Config)|boolean>
+-- yamlls schemas: well-known files from SchemaStore.nvim, plus Kubernetes
+-- manifests under deploy/.
+local yaml_schemas = require('schemastore').yaml.schemas({
+  -- Catalog schemas whose broad directory globs misfire on unrelated YAML,
+  -- e.g. **/policies/**/*.yaml in OPA repositories.
+  ignore = {
+    'Aerleon Network & Service Definitions',
+    'Aerleon Policy',
+    'AutoAPICase',
+  },
+})
+yaml_schemas['https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.37.3-standalone-strict/all.json'] =
+  'deploy/**/*.yaml'
+
 local server_configs = {
   angularls = {},
   bashls = {
@@ -133,11 +147,7 @@ local server_configs = {
           singleQuote = false,
         },
         hover = true,
-        -- Schemas for well-known files from SchemaStore.nvim, plus
-        -- Kubernetes manifests under deploy/.
-        schemas = vim.tbl_extend('force', require('schemastore').yaml.schemas(), {
-          ['https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.37.3-standalone-strict/all.json'] = 'deploy/**/*.yaml',
-        }),
+        schemas = yaml_schemas,
         -- Off so yamlls doesn't fetch the catalog itself; the plugin has it.
         schemaStore = {
           enable = false,
