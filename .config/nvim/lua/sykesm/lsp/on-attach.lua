@@ -14,10 +14,18 @@ local function on_attach(client, bufnr)
     vim.keymap.set(mode, keys, func, vim.tbl_extend('force', { buffer = bufnr, desc = desc }, opts or {}))
   end
 
-  local tsb_ok, tsb = pcall(require, 'telescope.builtin')
-  if not tsb_ok then
-    tsb = nil
-  end
+  -- List pickers from snacks, if available
+  local snacks_ok, snacks = pcall(require, 'snacks')
+  local pick = snacks_ok
+      and {
+        definitions = snacks.picker.lsp_definitions,
+        references = snacks.picker.lsp_references,
+        implementations = snacks.picker.lsp_implementations,
+        type_definitions = snacks.picker.lsp_type_definitions,
+        document_symbols = snacks.picker.lsp_symbols,
+        workspace_symbols = snacks.picker.lsp_workspace_symbols,
+      }
+    or nil
 
   -- Mappings.
   -- See `:help vim.lsp.*` for documentation on any of the below functions
@@ -33,20 +41,20 @@ local function on_attach(client, bufnr)
   -- gr is nowait so it doesn't pause for the global grr/grn/gra/gri/grt
   -- defaults (:help lsp-defaults), which it hides in LSP buffers; rename,
   -- code action and implementation have their own keys below.
-  local lsp = tsb
+  local lsp = pick
     or {
-      lsp_definitions = vim.lsp.buf.definition,
-      lsp_references = vim.lsp.buf.references,
-      lsp_implementations = vim.lsp.buf.implementation,
-      lsp_type_definitions = vim.lsp.buf.type_definition,
+      definitions = vim.lsp.buf.definition,
+      references = vim.lsp.buf.references,
+      implementations = vim.lsp.buf.implementation,
+      type_definitions = vim.lsp.buf.type_definition,
     }
-  keymap('n', 'gd', lsp.lsp_definitions, '[G]oto [D]efinition')
-  keymap('n', 'gr', lsp.lsp_references, '[G]oto [R]eferences', { nowait = true })
-  keymap('n', 'gi', lsp.lsp_implementations, '[G]oto [I]mplementation')
-  keymap('n', 'gy', lsp.lsp_type_definitions, '[G]oto T[y]pe Definition')
-  if tsb then
-    keymap('n', 'gO', tsb.lsp_document_symbols, 'Document Symbols')
-    keymap('n', '<leader>ws', tsb.lsp_dynamic_workspace_symbols, '[W]orkspace [S]ymbols')
+  keymap('n', 'gd', lsp.definitions, '[G]oto [D]efinition')
+  keymap('n', 'gr', lsp.references, '[G]oto [R]eferences', { nowait = true })
+  keymap('n', 'gi', lsp.implementations, '[G]oto [I]mplementation')
+  keymap('n', 'gy', lsp.type_definitions, '[G]oto T[y]pe Definition')
+  if pick then
+    keymap('n', 'gO', pick.document_symbols, 'Document Symbols')
+    keymap('n', '<leader>ws', pick.workspace_symbols, '[W]orkspace [S]ymbols')
   end
 
   keymap('n', '<leader>si', vim.lsp.buf.signature_help, '[S][i]gnature Help')
