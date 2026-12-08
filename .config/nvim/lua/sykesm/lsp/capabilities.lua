@@ -6,10 +6,10 @@ function M.create()
   local capabilities = vim.lsp.protocol.make_client_capabilities()
   capabilities.textDocument.completion.completionItem.snippetSupport = true
 
-  -- nvim-cmp supports additional completion capabilities
-  local has_cmp_nvim_lsp, cmp_nvim_lsp = pcall(require, 'cmp_nvim_lsp')
-  if has_cmp_nvim_lsp then
-    capabilities = vim.tbl_deep_extend('force', capabilities, cmp_nvim_lsp.default_capabilities())
+  -- blink.cmp supports additional completion capabilities
+  local has_blink, blink = pcall(require, 'blink.cmp')
+  if has_blink then
+    capabilities = blink.get_lsp_capabilities(capabilities)
   end
 
   return capabilities
