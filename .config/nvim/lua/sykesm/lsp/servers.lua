@@ -22,8 +22,9 @@ local yaml_schemas = require('schemastore').yaml.schemas({
     'AutoAPICase',
   },
 })
-yaml_schemas['https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.37.3-standalone-strict/all.json'] =
-  'deploy/**/*.yaml'
+-- The kubernetes keyword is yaml-language-server's built-in schema, the
+-- same one helm_ls uses for chart templates.
+yaml_schemas.kubernetes = 'deploy/**/*.yaml'
 
 local server_configs = {
   angularls = {},
