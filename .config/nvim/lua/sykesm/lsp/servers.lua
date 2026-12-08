@@ -12,7 +12,11 @@
 
 --- @type table<string, ServerLSPConfig>
 local server_configs = {
-  angularls = {},
+  angularls = {
+    -- Only in Angular workspaces (angular.json or nx.json); otherwise it
+    -- attaches to every TypeScript file and returns empty results.
+    workspace_required = true,
+  },
   bashls = {
     settings = {
       shfmt = { path = '' }, -- disable formatting
