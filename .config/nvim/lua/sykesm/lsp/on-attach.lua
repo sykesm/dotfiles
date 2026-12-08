@@ -1,31 +1,4 @@
--- https://github.com/jose-elias-alvarez/null-ls.nvim/wiki/Formatting-on-save#sync-formatting
--- https://github.com/jose-elias-alvarez/null-ls.nvim/wiki/Avoiding-LSP-formatting-conflicts
-local lsp_format_group = vim.api.nvim_create_augroup('LspFormatting', {})
-
---- Whether client formats bufnr on save: format_on_save in the server
---- config is false to never do so, or a function to decide per buffer.
----@param client vim.lsp.Client
----@param bufnr integer
-local function format_on_save(client, bufnr)
-  local setting = client.config.format_on_save
-  if type(setting) == 'function' then
-    return setting(bufnr)
-  end
-  return setting ~= false
-end
-
-local function lsp_format(bufnr)
-  local function filter(client)
-    return format_on_save(client, bufnr)
-  end
-  -- Checked at write time: servers such as jdtls register formatting
-  -- dynamically, after on_attach has already run.
-  local clients = vim.lsp.get_clients({ bufnr = bufnr, method = 'textDocument/formatting' })
-  if not vim.iter(clients):any(filter) then
-    return
-  end
-  vim.lsp.buf.format({ bufnr = bufnr, timeout_ms = 3000, filter = filter })
-end
+-- Formatting (<leader>f and on save) is set up in sykesm.plugins.conform.
 
 local lsp_doc_highlight_group = vim.api.nvim_create_augroup('LSPDocumentHighlight', {})
 
@@ -93,16 +66,6 @@ local function on_attach(client, bufnr)
   keymap('n', '<leader>wl', function()
     print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
   end, '[W]orkspace [List] Folders')
-
-  keymap({ 'n', 'v' }, '<leader>f', vim.lsp.buf.format, '[F]ormat')
-  vim.api.nvim_clear_autocmds({ group = lsp_format_group, buffer = bufnr })
-  vim.api.nvim_create_autocmd('BufWritePre', {
-    group = lsp_format_group,
-    buffer = bufnr,
-    callback = function()
-      lsp_format(bufnr)
-    end,
-  })
 
   -- Set autocommands conditional on server_capabilities
   if client.server_capabilities.documentHighlightProvider then
