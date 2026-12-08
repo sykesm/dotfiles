@@ -6,7 +6,6 @@ local M = {
     'mason-org/mason.nvim', -- installer for LSPs (and more)
     'mason-org/mason-lspconfig.nvim', -- mason extensions for LSPs
     'j-hui/fidget.nvim', -- Useful status updates for LSP
-    'b0o/SchemaStore.nvim', -- JSON/YAML schema catalog for yamlls
   },
   event = { 'BufReadPre', 'BufNewFile' },
 }

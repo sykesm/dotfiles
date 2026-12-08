@@ -10,21 +10,6 @@
 --- buffer number that decides per buffer
 --- @field format_on_save? boolean|fun(bufnr: integer): boolean
 
--- yamlls schemas: well-known files from SchemaStore.nvim, plus Kubernetes
--- manifests under deploy/.
-local yaml_schemas = require('schemastore').yaml.schemas({
-  -- Catalog schemas whose broad directory globs misfire on unrelated YAML,
-  -- e.g. **/policies/**/*.yaml in OPA repositories.
-  ignore = {
-    'Aerleon Network & Service Definitions',
-    'Aerleon Policy',
-    'AutoAPICase',
-  },
-})
--- The kubernetes keyword is yaml-language-server's built-in schema, the
--- same one helm_ls uses for chart templates.
-yaml_schemas.kubernetes = 'deploy/**/*.yaml'
-
 --- @type table<string, ServerLSPConfig|boolean>
 local server_configs = {
   angularls = {},
@@ -129,32 +114,7 @@ local server_configs = {
   tofu_ls = {},
   vimls = {},
   vtsls = require('sykesm.lsp.vtsls'),
-  yamlls = {
-    format_on_save = false,
-    settings = {
-      redhat = {
-        telemetry = { enabled = false },
-      },
-      yaml = {
-        completion = true,
-        format = {
-          enable = true,
-          bracketSpacing = true,
-          printWidth = 120,
-          proseWrap = 'preserve', -- preserve, never, always
-          singleQuote = false,
-        },
-        hover = true,
-        schemas = yaml_schemas,
-        -- Off so yamlls doesn't fetch the catalog itself; the plugin has it.
-        schemaStore = {
-          enable = false,
-          url = '',
-        },
-        validate = true,
-      },
-    },
-  },
+  yamlls = require('sykesm.lsp.yamlls'),
 }
 
 return server_configs

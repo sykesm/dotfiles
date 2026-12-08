@@ -7,8 +7,6 @@ local lsp_doc_highlight_group = vim.api.nvim_create_augroup('LSPDocumentHighligh
 --- @param client vim.lsp.Client
 --- @param bufnr integer
 local function on_attach(client, bufnr)
-  -- vim.api.nvim_buf_set_option(bufnr, 'omnifunc', 'v:lua.vim.lsp.omnifunc')
-
   local keymap = function(mode, keys, func, desc, opts)
     if desc then
       desc = 'LSP: ' .. desc
