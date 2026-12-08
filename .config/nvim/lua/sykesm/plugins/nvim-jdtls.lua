@@ -97,12 +97,23 @@ end
 local function jdt_bundles()
   local bundles = {}
 
+  -- Jars jdtls already ships (e.g. org.objectweb.asm) fail to install a
+  -- second time: "A bundle is already installed with the name ...".
+  local shipped = {}
+  local plugins = get_mason_package_path('jdtls', 'plugins')
+  if plugins then
+    for name in vim.fs.dir(plugins) do
+      shipped[name] = true
+    end
+  end
+
   for _, package in ipairs({ 'java-debug-adapter', 'java-test' }) do
     local install_dir = get_mason_package_path(package)
     if install_dir then
       for jar in vim.fn.glob(install_dir .. '/**/*.jar'):gmatch('[^\r\n]+') do
         if
-          not vim.endswith(jar, 'com.microsoft.java.test.runner-jar-with-dependencies.jar')
+          not shipped[vim.fs.basename(jar)]
+          and not vim.endswith(jar, 'com.microsoft.java.test.runner-jar-with-dependencies.jar')
           and not vim.endswith(jar, 'jacocoagent.jar')
         then
           table.insert(bundles, jar)
