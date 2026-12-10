@@ -80,6 +80,16 @@ return {
         select = { layout = { preset = 'select', layout = { border = 'rounded' } } },
       },
       win = {
+        -- telescope's selection_caret: '> ' in front of the current result, in
+        -- nightfly's TelescopeSelectionCaret colour (watermelon).
+        -- statuscolumn is evaluated in the list window, so line('.') is its
+        -- cursor; &cursorline is off when the list is empty; v:virtnum skips
+        -- wrapped continuation lines.
+        list = {
+          wo = {
+            statuscolumn = "%#NightflyWatermelon#%{&cursorline && v:lnum == line('.') && v:virtnum == 0 ? '> ' : '  '}",
+          },
+        },
         input = {
           keys = {
             -- Vim's own insert-mode keys, as in telescope: <C-u> clears the prompt
