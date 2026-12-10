@@ -14,6 +14,10 @@ function M.config()
     callback = function()
       -- Use CelloBlue instead of SlateBlue
       vim.api.nvim_set_hl(0, 'FloatBorder', { link = 'NightflyCelloBlue' })
+      -- LSP string tokens (priority 125) paint whole strings over treesitter
+      -- (100), hiding injections such as regex in regexp.MustCompile. Leave
+      -- strings to treesitter, as nightfly does for @lsp.type.macro.
+      vim.api.nvim_set_hl(0, '@lsp.type.string', {})
     end,
     group = custom_highlight,
   })
