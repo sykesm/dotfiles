@@ -1,4 +1,4 @@
-# shellcheck shell=bash disable=SC1090,SC1091,SC2139
+# shellcheck shell=bash disable=SC2139
 # vi: set ft=sh:
 
 # configure colorizer, prioritizing gogrc over grc

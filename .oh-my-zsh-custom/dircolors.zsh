@@ -17,7 +17,7 @@ function setup_dircolors {
     zmodload -F zsh/stat b:zstat 2>/dev/null
     local -a installed built
     if [[ -s "$cache" ]]; then
-        zstat -A installed +ctime -- "$commands[$cmd]" 2>/dev/null
+        zstat -A installed +ctime -- "${commands[$cmd]}" 2>/dev/null
         zstat -A built +mtime -- "$cache" 2>/dev/null
     fi
     if (( ${installed[1]:-1} >= ${built[1]:-0} )) || [[ -n "$src" && "$src" -nt "$cache" ]]; then

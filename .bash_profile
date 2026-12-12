@@ -1,5 +1,5 @@
 # .bash_profile
-# shellcheck shell=bash disable=SC1090,SC1091
+# shellcheck shell=bash disable=SC1090
 
 # Attempt to work around the Apple path_helper behavior by preventing
 # environment propagation to login shells.

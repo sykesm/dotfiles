@@ -4,7 +4,7 @@
 if (( $+commands[oh-my-posh] )) && [[ "$TERM_PROGRAM" != "Apple_Terminal" ]]; then
     unset PS1 PS2             # Prevent registration of git prompt handlers
     DISABLE_AUTO_TITLE=true   # Disable window title support
-    omz_termsupport_cwd() { } # Remove OSC 7 cwd update
+    omz_termsupport_cwd() { :; } # Remove OSC 7 cwd update
 
     # 'oh-my-posh init' takes several ms and prints the same line every time,
     # apart from a new POSH_SESSION_ID. Cache the line without the ID, and
@@ -23,7 +23,7 @@ if (( $+commands[oh-my-posh] )) && [[ "$TERM_PROGRAM" != "Apple_Terminal" ]]; th
         zmodload -F zsh/stat b:zstat 2>/dev/null
         local -a installed built
         if [[ -n "$line" ]]; then
-            zstat -A installed +ctime -- "$commands[oh-my-posh]" 2>/dev/null
+            zstat -A installed +ctime -- "${commands[oh-my-posh]}" 2>/dev/null
             zstat -A built +mtime -- "$cache" 2>/dev/null
         fi
         if [[ ! -r "$script" || ( -r "$config" && "$config" -nt "$cache" ) ]] ||

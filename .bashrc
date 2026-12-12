@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# shellcheck shell=bash disable=SC1090,SC1091
+# shellcheck shell=bash disable=SC1091
 
 # If not running interactively, don't do anything
 case $- in
@@ -60,6 +60,7 @@ if [ -r "$BASH_IT_CUSTOM/002-brew-shellenv.bash" ]; then
     source "$BASH_IT_CUSTOM/002-brew-shellenv.bash"
 fi
 if [ -n "${HOMEBREW_PREFIX:-}" ]; then
+    # shellcheck disable=SC2034 # read by bash-it
     BASH_IT_HOMEBREW_PREFIX="$HOMEBREW_PREFIX"
 fi
 

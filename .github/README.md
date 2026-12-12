@@ -221,7 +221,7 @@ runcmd:
         softhsm2-util --init-token --slot 0 --label "ForFabric" --so-pin 1234 --pin 98765432
 
     curl --proto '=https' --tlsv1.3 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
-    source $HOME/.cargo/env
+    source "$HOME/.cargo/env"
     rustup component add rust-analyzer
     EOF
 ```
