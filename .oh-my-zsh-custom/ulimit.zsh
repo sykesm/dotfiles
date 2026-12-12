@@ -1,7 +1,4 @@
 # vi: set ft=zsh:
 
-if [[ "$(ulimit -Hn)" == "unlimited" ]] || (( $(ulimit -Hn) > 8192 )) ; then
-  ulimit -Sn 8192 || true
-else
-  ulimit -Sn "$(ulimit -Hn)" || true
-fi
+# Soft limit of 8192 open files, or the hard limit if that's lower
+ulimit -Sn 8192 2>/dev/null || ulimit -Sn hard 2>/dev/null || true

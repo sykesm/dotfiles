@@ -1,10 +1,10 @@
 # vi: set ft=zsh:
 
-if [[ -x "$(command -v nvim)" ]]; then
+if (( $+commands[nvim] )); then
     export VISUAL=nvim
-elif [[ -x "$(command -v vim)" ]]; then
+elif (( $+commands[vim] )); then
     export VISUAL=vim
-elif [[ -x "$(command -v vi)" ]]; then
+elif (( $+commands[vi] )); then
     export VISUAL=vi
 fi
 

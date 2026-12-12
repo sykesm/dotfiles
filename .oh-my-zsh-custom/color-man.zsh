@@ -1,7 +1,8 @@
 # vi: set ft=zsh:
 
 # Color man pages if the terminal supports colors
-if [ -n "$TERM" ] && [ -t 1 ] && [ "$(tput colors)" -ge "8" ]; then
+zmodload -i zsh/terminfo 2>/dev/null
+if [[ -n $TERM && -t 1 ]] && (( ${terminfo[colors]:-0} >= 8 )); then
     # mb=begin blinking
     # md=begin bold
     # mr=begin reverse
