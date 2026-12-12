@@ -103,7 +103,11 @@ source "$ZSH/oh-my-zsh.sh"
 # Set personal aliases, overriding those provided by oh-my-zsh libs,
 # plugins, and themes. Aliases can be placed here, though oh-my-zsh
 # users are encouraged to define aliases within the ZSH_CUSTOM folder.
-alias dotfiles='git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME"'
+
+# The dotfiles command (git with $HOME as the work tree), shared with bash.
+if [[ -r "$HOME/.config/shell/dotfiles.sh" ]]; then
+    source "$HOME/.config/shell/dotfiles.sh"
+fi
 
 if [[ -d "$HOME/.zsh-syntax-highlighting" ]]; then
     source "$HOME/.zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"

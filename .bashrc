@@ -49,8 +49,10 @@ export SCM_CHECK=true
 
 export BASH_IT_CUSTOM=${HOME}/.bash_it_custom
 
-# Create a command to manage dotfile changes.
-alias dotfiles='git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME"'
+# The dotfiles command (git with $HOME as the work tree), shared with zsh.
+if [ -r "$HOME/.config/shell/dotfiles.sh" ]; then
+    source "$HOME/.config/shell/dotfiles.sh"
+fi
 
 # Load Bash It
 source "$BASH_IT"/bash_it.sh

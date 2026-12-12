@@ -19,6 +19,7 @@ ssh-agent, the following will clone the dotfiles, populate `$HOME`, install
     dotfiles config --local remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
     dotfiles fetch origin && dotfiles branch -u origin/master
     dotfiles checkout -f # destroys any local changes
+    . "$HOME/.config/shell/dotfiles.sh" # swap the alias for the guarded function
 
     if [ ! -d ~/.bash_it ]; then
         git clone --depth=1 https://github.com/Bash-it/bash-it.git ~/.bash_it
