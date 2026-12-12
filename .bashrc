@@ -54,5 +54,14 @@ if [ -r "$HOME/.config/shell/dotfiles.sh" ]; then
     source "$HOME/.config/shell/dotfiles.sh"
 fi
 
+# Set up Homebrew before Bash It, so Bash It can use HOMEBREW_PREFIX instead
+# of running 'brew --prefix'. Loading the custom file again later is a no-op.
+if [ -r "$BASH_IT_CUSTOM/002-brew-shellenv.bash" ]; then
+    source "$BASH_IT_CUSTOM/002-brew-shellenv.bash"
+fi
+if [ -n "${HOMEBREW_PREFIX:-}" ]; then
+    BASH_IT_HOMEBREW_PREFIX="$HOMEBREW_PREFIX"
+fi
+
 # Load Bash It
 source "$BASH_IT"/bash_it.sh
