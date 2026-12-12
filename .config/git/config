@@ -1,12 +1,11 @@
 [alias]
-	branch = branch -vv
+	br = branch -vv
 	ca = commit --amend
 	ci = commit -s
 	co = checkout
 	flog = log --pretty=fuller --decorate
 	lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative
 	llog = log --date=local
-	lol = log --graph --decorate --oneline
 	lol = log --graph --decorate --pretty=oneline --abbrev-commit
 	lola = log --graph --decorate --oneline --all
 	mono = !git config core.fsmonitor true && git config core.untrackedcache true
@@ -29,7 +28,6 @@
 [diff]
 	algorithm = histogram
 	colorMoved = plain
-	compactionHeuristic = true
 	mnemonicPrefix = true
 	renames = true
 [format]
