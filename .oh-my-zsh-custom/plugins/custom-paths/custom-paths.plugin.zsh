@@ -12,10 +12,18 @@ if [ -z "$XDG_CACHE_HOME" ]; then
     export XDG_CACHE_HOME="$HOME/.cache"
 fi
 
-if [[ -x /opt/homebrew/bin/brew ]]; then
-    eval $(/opt/homebrew/bin/brew shellenv)
-elif [[ -x /usr/local/Homebrew/bin ]]; then
-    eval $(/usr/local/Homebrew/bin/brew shellenv)
+# Apple silicon, Intel macOS, Linuxbrew (shared), Linuxbrew (per user).
+if [[ -z "$HOMEBREW_PREFIX" || ":$PATH:" != *":$HOMEBREW_PREFIX/bin:"* ]]; then
+    for brew in /opt/homebrew/bin/brew \
+                /usr/local/bin/brew \
+                /home/linuxbrew/.linuxbrew/bin/brew \
+                "$HOME/.linuxbrew/bin/brew"; do
+        if [[ -x "$brew" ]]; then
+            eval "$("$brew" shellenv)"
+            break
+        fi
+    done
+    unset brew
 fi
 
 if [[ -d "$HOMEBREW_PREFIX/share/zsh/site-functions" ]]; then
