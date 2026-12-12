@@ -3,7 +3,7 @@
 local ensure_installed = {
   'bash',
   'c',
-  'comment',
+  -- 'comment', -- slows everything down
   'css',
   'diff',
   'elixir',
