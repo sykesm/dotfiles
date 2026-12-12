@@ -1,7 +1,7 @@
 # shellcheck shell=bash
 # vi: set ft=sh:
 
-if [[ "$(uname)" == "Darwin" ]]; then
+if [[ $OSTYPE == darwin* ]]; then
     alias airport="/System/Library/PrivateFrameworks/Apple80211.framework/Versions/Current/Resources/airport"
     alias battery='ioreg -c AppleSmartBattery -r'
     alias locate="echo 'Use \`mdfind\` on Mac OS X.' && false"

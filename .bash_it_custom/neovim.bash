@@ -1,6 +1,6 @@
 # vi: set ft=sh:
 
-if [[ -x "$(command -v nvim)" ]]; then
+if hash nvim 2>/dev/null; then
     alias vi=nvim
     alias vim=nvim
 fi

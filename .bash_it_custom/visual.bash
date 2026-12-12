@@ -1,10 +1,10 @@
 # shellcheck shell=bash
 # vi: set ft=sh:
 
-if [[ -x "$(command -v nvim)" ]]; then
+if hash nvim 2>/dev/null; then
     export VISUAL=nvim
-elif [[ -x "$(command -v vim)" ]]; then
+elif hash vim 2>/dev/null; then
     export VISUAL=vim
-elif [[ -x "$(command -v vi)" ]]; then
+elif hash vi 2>/dev/null; then
     export VISUAL=vi
 fi

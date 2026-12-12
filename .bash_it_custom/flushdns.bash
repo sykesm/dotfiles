@@ -1,6 +1,6 @@
 # vim: ft=sh
 
-if [[ "$(uname)" == "Darwin" ]]; then
+if [[ $OSTYPE == darwin* ]]; then
     flushdns() {
         sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
     }
