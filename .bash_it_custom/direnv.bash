@@ -2,6 +2,6 @@
 # vi: set ft=sh:
 
 # Configure direnv when available
-if [[ -x "$(command -v direnv)" ]]; then
+if hash direnv 2>/dev/null; then
   eval "$(direnv hook bash)"
 fi

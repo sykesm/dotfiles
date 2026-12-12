@@ -1,34 +1,29 @@
 # shellcheck shell=bash
 # vi: set ft=sh:
 
+# Set LS_COLORS. -b asks for Bourne shell syntax, rather than relying on SHELL.
 function setup_dircolors {
     local cmd="$1"
     if [[ -e "$HOME/.dir_colors" ]]; then
-        eval "$("$cmd" "$HOME/.dir_colors")"
+        eval "$("$cmd" -b "$HOME/.dir_colors")"
     elif [[ -e "$HOME/.dircolors" ]]; then
-        eval "$("$cmd" "$HOME/.dircolors")"
+        eval "$("$cmd" -b "$HOME/.dircolors")"
     else
-        eval "$("$cmd")"
+        eval "$("$cmd" -b)"
     fi
 }
 
-function test_ls_args {
-    local cmd="$1"
-    local args=( "${@: 2}" )
-    command "$cmd" "${args[@]}" /dev/null &>/dev/null
-}
-
-if [[ -x "$(command -v dircolors)" ]]; then
+if hash dircolors 2>/dev/null; then
     setup_dircolors dircolors
-elif [[ -x "$(command -v gdircolors)" ]]; then
+elif hash gdircolors 2>/dev/null; then
     setup_dircolors gdircolors
 fi
 
-if test_ls_args gls --color; then
+# GNU ls (gls on macOS) always has --color; otherwise check this ls.
+if hash gls 2>/dev/null; then
     alias ls='gls --color=auto'
-elif test_ls_args ls --color; then
+elif command ls --color /dev/null &>/dev/null; then
     alias ls='ls --color=auto'
 fi
 
 unset -f setup_dircolors
-unset -f test_ls_args
