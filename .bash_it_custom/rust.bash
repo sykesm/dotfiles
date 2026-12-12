@@ -1,16 +1,10 @@
 # shellcheck shell=bash disable=SC1090,SC1091
 # vi: set ft=sh:
 
-if [[ -f "$HOME/.cargo/env" ]]; then
-    source "$HOME/.cargo/env"
-fi
-
-if [[ -x "$(command -v rustc)" ]]; then
-    rust_sysroot=$(rustc --print sysroot)
-    if [[ -d "$rust_sysroot/lib/rustlib/src/rust/library/std" ]]; then
-        export RUST_SRC_PATH="$rust_sysroot/lib/rustlib/src/rust/library"
-    elif [[ -d "$rust_sysroot/lib/rustlib/src/rust/src/std" ]]; then
-        export RUST_SRC_PATH="$rust_sysroot/lib/rustlib/src/rust/src"
+if [[ -n "$HOMEBREW_PREFIX" && -d "$HOMEBREW_PREFIX/opt/rustup/bin" ]]; then
+    if [[ ":$PATH:" != *":$HOMEBREW_PREFIX/opt/rustup/bin:"* ]]; then
+        export PATH="$HOMEBREW_PREFIX/opt/rustup/bin:$PATH"
     fi
-    unset rust_sysroot
+elif [[ -f "$HOME/.cargo/env" ]]; then
+    source "$HOME/.cargo/env"
 fi
