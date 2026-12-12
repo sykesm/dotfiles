@@ -16,6 +16,8 @@ ssh-agent, the following will clone the dotfiles, populate `$HOME`, install
     alias dotfiles='git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME"'
     dotfiles config --local status.showUntrackedFiles no
     dotfiles config --local core.excludesFile "$HOME/.dot-gitignore"
+    dotfiles config --local remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
+    dotfiles fetch origin && dotfiles branch -u origin/master
     dotfiles checkout -f # destroys any local changes
 
     if [ ! -d ~/.bash_it ]; then
@@ -209,6 +211,9 @@ material.
         git clone --bare https://github.com/sykesm/dotfiles "$HOME/.dotfiles"
         git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME" config --local status.showUntrackedFiles no
         git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME" config --local core.excludesFile "$HOME/.dot-gitignore"
+        git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME" config --local remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
+        git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME" fetch origin
+        git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME" branch -u origin/master
         git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME" checkout -f
     
         if [ ! -d ~/.bash_it ]; then
