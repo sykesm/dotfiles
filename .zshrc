@@ -73,8 +73,8 @@ if [[ -e "$ZSH_CUSTOM/plugins/custom-paths" ]]; then
 fi
 
 # Lazy load nvm to reduce shell startup time
-if [[ -x "$(command -v brew)" ]]; then
-    NVM_HOMEBREW=$(brew --prefix nvm)
+if [[ -n "$HOMEBREW_PREFIX" && -d "$HOMEBREW_PREFIX/opt/nvm" ]]; then
+    NVM_HOMEBREW="$HOMEBREW_PREFIX/opt/nvm"
 fi
 zstyle ':omz:plugins:nvm' lazy yes
 

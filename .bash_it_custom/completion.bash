@@ -2,11 +2,9 @@
 # vi: set ft=sh:
 
 if ! shopt -oq posix; then
-    if [[ "$(uname)" == "Darwin" ]] && [[ -x "$(command -v brew)" ]]; then
-        # Use homebrew bash-completions if available
-        if [ -f "$(brew --prefix)/etc/bash_completion" ]; then
-            source "$(brew --prefix)/etc/bash_completion"
-        fi
+    # Use homebrew bash-completions if available
+    if [[ -n "$HOMEBREW_PREFIX" && -f "$HOMEBREW_PREFIX/etc/bash_completion" ]]; then
+        source "$HOMEBREW_PREFIX/etc/bash_completion"
     fi
 
     if [[ -f /usr/share/bash-completion/bash_completion ]]; then
