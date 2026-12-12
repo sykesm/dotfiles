@@ -1,11 +1,20 @@
 #!/bin/bash
 
+# Usage: docker-shell [--privileged] [image] [command]
+
 default_image="ubuntu:22.04"
+
+# Only run privileged (all capabilities, host devices) when asked to.
+privileged=()
+if [ "${1:-}" = "--privileged" ]; then
+    privileged=(--privileged)
+    shift
+fi
 
 # An example of starting a container to do linux-go stuff
 # docker run --privileged --rm -it -v $PWD:/workspace/$(basename $PWD) -e GOPATH=/go -w /workspace golang:1.11.4-alpine3.7 /bin/sh
 \docker run \
-    --privileged \
+    "${privileged[@]}" \
     --rm \
     -it \
     -e TERM="$TERM" \
