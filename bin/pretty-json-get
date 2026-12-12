@@ -1,17 +1,22 @@
 #!/bin/bash
+#
+# Usage: pretty-json-get URL
+#
+# Fetch URL asking for JSON and pretty-print it; jq colors it when the
+# output is a terminal. Exits non-zero when the request fails.
 
-PRETTY_PRINT="cat"
-
-if [ -t 1 ] && [ "$(tput colors)" -ge "0" ]; then
-    if [ -n "$(type -t jq)" ]; then
-        PRETTY_PRINT="jq ."
-    elif [ -n "$(type -t underscore)" ]; then
-        PRETTY_PRINT="underscore pretty"
-    elif [ -n "$(type -t json_pp)" ]; then
-        PRETTY_PRINT="json_pp"
-    fi
-elif [ -n "$(type -t underscore)" ]; then
-        PRETTY_PRINT="underscore print"
+if [ $# -ne 1 ]; then
+    echo "usage: ${0##*/} URL" >&2
+    exit 2
 fi
 
-curl -Ls -H "Accept: application/json" "$1" | $PRETTY_PRINT
+if command -v jq >/dev/null; then
+    pretty=(jq .)
+elif command -v json_pp >/dev/null; then
+    pretty=(json_pp)
+else
+    pretty=(cat)
+fi
+
+set -o pipefail
+curl -fLsS -H "Accept: application/json" "$1" | "${pretty[@]}"
