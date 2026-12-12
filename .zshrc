@@ -6,8 +6,6 @@ if [ -f "${HOME}/.proxy" ]; then
     source "${HOME}/.proxy"
 fi
 
-ZSH_DISABLE_COMPFIX=true
-
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
