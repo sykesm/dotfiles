@@ -1,11 +1,18 @@
 # shellcheck shell=bash
 # vi: set ft=sh:
 
-if [[ "$(uname)" == "Darwin" ]] && [[ -x "$(command -v brew)" ]]; then
-    PKCS11_LIB="$(brew list -lv1 --formula softhsm 2>/dev/null | grep libsofthsm2.so)"
-else
-    PKCS11_LIB="$(find /usr/lib -name libsofthsm2.so | head -1)"
-fi
+# Homebrew, Debian/Ubuntu/Alpine, Debian multiarch, Fedora/RHEL.
+PKCS11_LIB=
+for lib in "${HOMEBREW_PREFIX:-/nonexistent}/opt/softhsm/lib/softhsm/libsofthsm2.so" \
+           /usr/lib/softhsm/libsofthsm2.so \
+           /usr/lib/*/softhsm/libsofthsm2.so \
+           /usr/lib64/pkcs11/libsofthsm2.so; do
+    if [[ -f "$lib" ]]; then
+        PKCS11_LIB=$lib
+        break
+    fi
+done
+unset lib
 
 if [[ -n "$PKCS11_LIB" ]]; then
     export PKCS11_LIB
