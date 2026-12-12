@@ -33,10 +33,11 @@ elif (( $+commands[gdircolors] )); then
     setup_dircolors gdircolors
 fi
 
-# GNU ls (gls on macOS) always has --color; otherwise check this ls.
+# GNU ls (gls on macOS, ls on GNU/Linux) always has --color; otherwise, such
+# as BusyBox ls on Alpine, check whether this ls does.
 if (( $+commands[gls] )); then
     alias ls='gls --color=auto'
-elif command ls --color /dev/null &>/dev/null; then
+elif [[ $OSTYPE == linux-gnu* ]] || command ls --color /dev/null &>/dev/null; then
     alias ls='ls --color=auto'
 fi
 
