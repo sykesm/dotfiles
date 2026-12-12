@@ -86,7 +86,6 @@ zstyle ':omz:plugins:nvm' lazy yes
 plugins=(
     direnv
     docker
-    git
     golang
     grc
     kubectl
