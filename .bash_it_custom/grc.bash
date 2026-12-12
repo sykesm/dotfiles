@@ -2,9 +2,9 @@
 # vi: set ft=sh:
 
 # configure colorizer, prioritizing gogrc over grc
-if [[ -x "$(command -v gogrc)" ]]; then
+if type -P gogrc >/dev/null; then
     GRC_WRAPPER="gogrc --color=auto"
-elif [[ -x "$(command -v grc)" ]]; then
+elif type -P grc >/dev/null; then
     GRC_WRAPPER="grc --colour=auto"
 fi
 
@@ -73,14 +73,15 @@ if [[ -n "${GRC_WRAPPER:-}" ]]; then
 
     alias colourify="$GRC_WRAPPER -es"
 
-    # Set alias for available commands.
+    # Set alias for available commands. type -P looks up the command on PATH
+    # without a subshell, which matters with this many commands.
     for cmd in "${cmds[@]}"; do
-        if [ -x "$(command -v "$cmd" 2>>/dev/null)" ]; then
+        if type -P "$cmd" >/dev/null; then
             alias "$cmd=$GRC_WRAPPER $cmd"
         fi
     done
     for cmd in "${gnu_cmds[@]}"; do
-        if [[ "$(type -t "g$cmd")" == "file" ]]; then
+        if type -P "g$cmd" >/dev/null; then
             alias "$cmd=$GRC_WRAPPER g$cmd"
         fi
     done
