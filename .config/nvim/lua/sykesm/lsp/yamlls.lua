@@ -9,6 +9,7 @@ local schemas = require('schemastore').yaml.schemas({
     'Aerleon Network & Service Definitions',
     'Aerleon Policy',
     'AutoAPICase',
+    'RKE Cluster Configuration YAML',
   },
 })
 -- The kubernetes keyword is yaml-language-server's built-in schema, the
