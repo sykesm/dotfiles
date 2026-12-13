@@ -51,9 +51,9 @@
 /.vim/undo/
 /.vscode/
 /.zcompdump*
-/.zsh-syntax-highlighting/
 /.zsh_history
 /.zsh_sessions/
+/.zsh-syntax-highlighting/
 /Applications/
 /Desktop/
 /Documents/
@@ -64,11 +64,11 @@
 /Library/
 /Movies/
 /Music/
+/node_modules/
 /OneDrive*
 /Pictures/
 /projects/
 /Public/
-/node_modules/
 /tmp/
 /workspace/
 
