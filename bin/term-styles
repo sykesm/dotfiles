@@ -14,5 +14,5 @@ echo -e "\033[6mrapid blink\033[0m"
 echo -e "\033[7mreverse\033[0m"
 echo -e "\033[9mstrikethrough\033[0m"
 
-echo -e "\033[4:3m\033[58:5:9m256 color palette underline\033[59m\033[0m"
-echo -e "\033[4:3m\033[58:2:0:255:128:64m24-bit color palette underline\033[59m\033[0m"
+echo -e "\033[4:3m\033[58:5:9m256 color palette undercurl\033[59m\033[0m"
+echo -e "\033[4m\033[58:2:0:255:128:64m24-bit color palette underline\033[59m\033[0m"
