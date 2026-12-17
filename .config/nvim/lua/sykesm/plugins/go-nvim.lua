@@ -13,7 +13,6 @@ return {
     'go',
     'gomod',
     'gosum',
-    'gotmpl',
     'gohtmltmpl',
     'gotexttmpl',
   },

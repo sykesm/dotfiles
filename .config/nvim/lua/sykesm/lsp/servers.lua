@@ -42,7 +42,6 @@ local server_configs = {
       'go',
       'gomod',
       'gosum',
-      'gotmpl',
       'gohtmltmpl',
       'gotexttmpl',
     },
