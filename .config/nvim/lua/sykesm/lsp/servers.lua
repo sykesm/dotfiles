@@ -96,6 +96,8 @@ local server_configs = {
   lua_ls = {
     settings = {
       Lua = {
+        -- Disabled because nvim-lspconfig turns on "N references" lenses
+        codeLens = { enable = false },
         format = { enable = false },
         telemetry = { enable = false },
         workspace = { checkThirdParty = false },
