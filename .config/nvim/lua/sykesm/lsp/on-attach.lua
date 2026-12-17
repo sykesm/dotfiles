@@ -73,6 +73,21 @@ local function on_attach(client, bufnr)
     print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
   end, '[W]orkspace [List] Folders')
 
+  -- Code lenses are shown wherever the server provides them; Neovim keeps
+  -- them up to date once enabled.
+  if client:supports_method('textDocument/codeLens', bufnr) then
+    vim.lsp.codelens.enable(true, { bufnr = bufnr })
+  end
+
+  -- Inlay hints are off unless a server's config turns them on (jdtls,
+  -- go.nvim for gopls); this toggles them in the current buffer.
+  if client:supports_method('textDocument/inlayHint', bufnr) then
+    keymap('n', '<leader>th', function()
+      local filter = { bufnr = bufnr }
+      vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
+    end, '[T]oggle Inlay [H]ints')
+  end
+
   -- Set autocommands conditional on server_capabilities
   if client.server_capabilities.documentHighlightProvider then
     vim.api.nvim_clear_autocmds({ group = lsp_doc_highlight_group, buffer = bufnr })

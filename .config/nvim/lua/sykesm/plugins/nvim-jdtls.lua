@@ -23,31 +23,31 @@ local M = {
   },
 }
 
-local function shell_error()
-  return vim.v.shell_error
-end
+-- JDK homes by version ('default' for none); false when not installed.
+-- java_home runs synchronously, so each version is looked up once.
+local java_homes = {}
 
 local function java_home_macos(version)
-  local java_home = '/usr/libexec/java_home'
-  if vim.fn.has('macunix') == 0 then
-    return nil
+  local key = version or 'default'
+  if java_homes[key] ~= nil then
+    return java_homes[key] or nil
   end
-  if vim.fn.executable(java_home) == 0 then
+
+  local java_home = '/usr/libexec/java_home'
+  if vim.fn.has('macunix') == 0 or vim.fn.executable(java_home) == 0 then
+    java_homes[key] = false
     return nil
   end
 
   local command = { java_home, '-F' }
   if version then
     table.insert(command, '-v')
-    table.insert(command, version)
+    table.insert(command, tostring(version))
   end
 
-  local home = vim.fn.system(command)
-  if shell_error() ~= 0 then
-    return nil
-  end
-
-  return string.gsub(home, '[\r\n]+$', '')
+  local out = vim.system(command, { text = true }):wait()
+  java_homes[key] = out.code == 0 and vim.trim(out.stdout or '') or false
+  return java_homes[key] or nil
 end
 
 local function java_runtimes()
@@ -273,18 +273,6 @@ local function setup_keymaps(_, bufnr)
   -- keymap('v', '<leader>cxc', jdtls.extract_constant(true), 'Extract Constant')
 end
 
--- May 11, 2025
--- There's an ASM compatibiltiy issue across jdtls and java test.
--- This shows up as a BundleException during startup:
---
---   org.osgi.framework.BundleException: Could not resolve module: com.microsoft.java.test.plugin [208]
---     Unresolved requirement: Require-Bundle: org.jacoco.core; bundle-version="0.8.12"
---       -> Bundle-SymbolicName: org.jacoco.core; bundle-version="0.8.12.202403310830"
---          org.jacoco.core [224]
---            Unresolved requirement: Import-Package: org.objectweb.asm; version="[9.7.0,9.8.0)"
---
--- https://open-vsx.org/extension/vscjava/vscode-java-test
-
 function M.config(_, opts)
   local function lsp_on_attach(client, bufnr)
     -- custom init for Java debugger
@@ -292,6 +280,9 @@ function M.config(_, opts)
     require('jdtls.dap').setup_dap_main_class_configs(opts.dap_main)
     require('jdtls').settings.jdt_uri_timeout_ms = 15000
     setup_keymaps(client, bufnr)
+    -- Parameter name hints are configured in settings.java.inlayHints;
+    -- <leader>th toggles them.
+    vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
   end
 
   local bundles = jdt_bundles()
@@ -326,6 +317,7 @@ function M.config(_, opts)
   -- depending on filetype, so this autocmd doesn't run for the first file.
   -- For that, we call directly below.
   vim.api.nvim_create_autocmd('FileType', {
+    group = vim.api.nvim_create_augroup('SykesmJdtls', { clear = true }),
     pattern = { 'java' },
     callback = attach_jdtls,
   })
