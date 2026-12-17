@@ -49,12 +49,6 @@ local function on_attach(client, bufnr)
   keymap('n', 'gD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
   keymap('n', 'K', vim.lsp.buf.hover, 'Hover Documentation')
 
-  local vim_diag_jump = function(count)
-    return function()
-      vim.diagnostic.jump({ count = count, float = true })
-    end
-  end
-
   -- gr is nowait so it doesn't pause for the global grr/grn/gra/gri/grt
   -- defaults (:help lsp-defaults), which it hides in LSP buffers; rename,
   -- code action and implementation have their own keys below.
@@ -79,8 +73,6 @@ local function on_attach(client, bufnr)
   keymap('n', '<leader>ca', vim.lsp.buf.code_action, '[C]ode [A]ction')
   keymap('n', '<leader>cr', vim.lsp.codelens.run, '[C]odelens [R]un')
   keymap('n', '<leader>e', vim.diagnostic.open_float, '[E]rrors')
-  keymap('n', '[d', vim_diag_jump(-1), 'Previous [D]iagnostic')
-  keymap('n', ']d', vim_diag_jump(1), 'Next [D]iagnostic')
   keymap('n', '<leader>ll', vim.diagnostic.setloclist, 'Set [L]ocation [L]ist')
   keymap('n', '<leader>qf', vim.diagnostic.setqflist, 'Set [Q]uick [F]ix List')
 

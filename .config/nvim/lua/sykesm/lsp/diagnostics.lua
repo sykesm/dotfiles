@@ -16,6 +16,14 @@ function M.setup()
       border = 'rounded',
       source = true,
     },
+    -- Neovim's ]d and [d open the float at the diagnostic they jump to
+    jump = {
+      on_jump = function(diagnostic, bufnr)
+        if diagnostic then
+          vim.diagnostic.open_float({ bufnr = bufnr, scope = 'cursor', focus = false })
+        end
+      end,
+    },
     severity_sort = true,
     -- Only on the cursor's line, when diagnostics change or the cursor rests
     -- there ('updatetime'), with the most severe message; <leader>e shows
