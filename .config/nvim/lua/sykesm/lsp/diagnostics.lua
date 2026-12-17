@@ -17,6 +17,12 @@ function M.setup()
       source = true,
     },
     severity_sort = true,
+    -- Only on the cursor's line, when diagnostics change or the cursor rests
+    -- there ('updatetime'), with the most severe message; <leader>e shows
+    -- them all in full
+    virtual_text = {
+      current_line = true,
+    },
     signs = {
       text = {
         [vim.diagnostic.severity.ERROR] = '',
