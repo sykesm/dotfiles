@@ -30,20 +30,36 @@ if vim.fn.empty(vim.env.TMUX) == 0 and vim.fn.executable('tmux') == 1 then
   return
 end
 
--- Copy over SSH uses OSC 52
+-- Copy over SSH uses OSC 52. Pasting returns the last copy made here, since
+-- asking the terminal for its clipboard hangs when the terminal refuses.
 if vim.fn.empty(vim.env.SSH_TTY) == 0 then
   local osc52 = require('vim.ui.clipboard.osc52')
+  local copied = {}
+
+  local function copy(reg)
+    local send = osc52.copy(reg)
+    return function(lines, regtype)
+      copied[reg] = { lines, regtype }
+      send(lines)
+    end
+  end
+
+  local function paste(reg)
+    return function()
+      return copied[reg] or { {}, 'v' }
+    end
+  end
+
   vim.g.clipboard = {
     name = 'OSC 52',
     copy = {
-      ['+'] = osc52.copy('+'),
-      ['*'] = osc52.copy('*'),
+      ['+'] = copy('+'),
+      ['*'] = copy('*'),
     },
     paste = {
-      ['+'] = osc52.paste('+'),
-      ['*'] = osc52.paste('*'),
+      ['+'] = paste('+'),
+      ['*'] = paste('*'),
     },
-    cache_enabled = true,
   }
   return
 end
