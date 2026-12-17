@@ -8,13 +8,13 @@ vim.api.nvim_create_autocmd({ 'FocusLost' }, {
   command = 'silent! wa',
 })
 
--- briefly flash what's been yanked
+-- briefly flash what's been yanked or put
 local highlight_yank = vim.api.nvim_create_augroup('YankHighlight', { clear = true })
-vim.api.nvim_create_autocmd({ 'TextYankPost' }, {
+vim.api.nvim_create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
   group = highlight_yank,
   pattern = '*',
   callback = function()
-    vim.hl.on_yank({ timeout = 100 })
+    vim.hl.hl_op({ timeout = 100 })
   end,
 })
 
