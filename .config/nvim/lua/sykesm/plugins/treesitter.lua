@@ -1,11 +1,13 @@
 -- treesitter.lua
 
 local ensure_installed = {
+  'angular', -- htmlangular templates
   'bash',
   'c',
   -- 'comment', -- slows everything down
   'css',
   'diff',
+  'dockerfile',
   'elixir',
   'glimmer',
   'go',
@@ -35,6 +37,7 @@ local ensure_installed = {
   'typescript',
   'vim',
   'vimdoc',
+  'xml', -- pom.xml
   'yaml',
 }
 

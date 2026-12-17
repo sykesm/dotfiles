@@ -2,6 +2,23 @@
 
 local lsp_doc_highlight_group = vim.api.nvim_create_augroup('LSPDocumentHighlight', {})
 
+-- When the last client that highlights references leaves a buffer, remove
+-- its highlights and the autocmds that request them.
+vim.api.nvim_create_autocmd('LspDetach', {
+  group = lsp_doc_highlight_group,
+  callback = function(args)
+    local others = vim
+      .iter(vim.lsp.get_clients({ bufnr = args.buf, method = 'textDocument/documentHighlight' }))
+      :any(function(c)
+        return c.id ~= args.data.client_id
+      end)
+    if not others then
+      vim.lsp.util.buf_clear_references(args.buf)
+      vim.api.nvim_clear_autocmds({ group = lsp_doc_highlight_group, buffer = args.buf })
+    end
+  end,
+})
+
 --- Callback that is invoked when an LSP client is attached to a buffer.
 ---
 --- @param client vim.lsp.Client
