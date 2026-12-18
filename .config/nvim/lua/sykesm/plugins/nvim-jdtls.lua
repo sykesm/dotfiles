@@ -182,8 +182,8 @@ function M.opts()
           settings = java_format_settings(),
         },
         maven = { downloadSources = true },
-        implementationsCodeLens = { enabled = true },
-        referencesCodeLens = { enabled = true },
+        implementationsCodeLens = { enabled = false },
+        referencesCodeLens = { enabled = false },
         references = { includeDecompiledSources = true },
         inlayHints = {
           parameterNames = {
