@@ -2,8 +2,12 @@
 
 --- tmux 3.2 added load-buffer -w, which sends the buffer to the terminal
 --- client's clipboard with OSC 52.
+--- tmux puts its version in the environment of the shells it starts, which
+--- saves running tmux -V on every start.
 local function tmux_has_load_buffer_w()
-  local version = vim.system({ 'tmux', '-V' }, { text = true }):wait().stdout or ''
+  local version = vim.env.TERM_PROGRAM == 'tmux' and vim.env.TERM_PROGRAM_VERSION
+    or vim.system({ 'tmux', '-V' }, { text = true }):wait().stdout
+    or ''
   local major, minor = version:match('(%d+)%.(%d+)')
   major, minor = tonumber(major), tonumber(minor)
   return major ~= nil and (major > 3 or (major == 3 and minor >= 2))
