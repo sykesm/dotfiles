@@ -8,16 +8,6 @@ local function has_words_before()
   return col ~= 0 and vim.api.nvim_buf_get_lines(0, line - 1, line, true)[1]:sub(col, col):match('%s') == nil
 end
 
--- Expand a LuaSnip snippet whose trigger is before the cursor. Deferred:
--- blink runs key functions while text changes are locked (E565).
-local function expand_snippet()
-  local luasnip = require('luasnip')
-  if luasnip.expandable() then
-    vim.schedule(luasnip.expand)
-    return true
-  end
-end
-
 -- Open the menu when <Tab> follows a word, as the nvim-cmp mapping did.
 local function show_after_word(cmp)
   if has_words_before() then
@@ -143,18 +133,7 @@ return {
     end
   end,
   dependencies = {
-    {
-      'L3MON4D3/LuaSnip', -- snippets engine
-      version = '*',
-      build = 'make install_jsregexp',
-      cond = vim.fn.executable('make') == 1,
-      dependencies = {
-        'rafamadriz/friendly-snippets',
-      },
-      config = function()
-        require('luasnip.loaders.from_vscode').lazy_load()
-      end,
-    },
+    'rafamadriz/friendly-snippets', -- found on the runtimepath by blink's snippets source
   },
   opts = function()
     local rust = rust_matcher()
@@ -170,9 +149,9 @@ return {
         ['<C-Space>'] = { 'show', 'fallback' },
         -- Accept only an item you've moved to; otherwise a newline
         ['<CR>'] = { 'accept', 'fallback' },
-        ['<C-l>'] = { expand_snippet, 'snippet_forward', 'fallback' },
+        ['<C-l>'] = { 'snippet_forward', 'fallback' },
         ['<C-h>'] = { 'snippet_backward', 'fallback' },
-        ['<Tab>'] = { 'select_next', expand_snippet, 'snippet_forward', show_after_word, 'fallback' },
+        ['<Tab>'] = { 'select_next', 'snippet_forward', show_after_word, 'fallback' },
         ['<S-Tab>'] = { 'select_prev', 'snippet_backward', 'fallback' },
       },
       completion = {
@@ -195,7 +174,8 @@ return {
         documentation = { auto_show = true, window = { border = 'rounded' } },
       },
       signature = { enabled = true, window = { border = 'rounded' } },
-      snippets = { preset = 'luasnip' },
+      -- vim.snippet, with friendly-snippets and any in ~/.config/nvim/snippets
+      snippets = { preset = 'default' },
       sources = {
         default = { 'lsp', 'snippets', 'path', 'buffer' },
         per_filetype = {
